@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist the SQLite database file across restarts
+      - ./data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/finance.db
+      - SECRET_KEY=change-me-in-production
+      - APP_ENV=development
+    restart: unless-stopped
+
+# To use PostgreSQL instead, uncomment the block below and update DATABASE_URL:
+#
+#   db:
+#     image: postgres:16-alpine
+#     environment:
+#       POSTGRES_USER: finance
+#       POSTGRES_PASSWORD: finance
+#       POSTGRES_DB: finance_db
+#     ports:
+#       - "5432:5432"
+#     volumes:
+#       - pgdata:/var/lib/postgresql/data
+#
+# volumes:
+#   pgdata:
